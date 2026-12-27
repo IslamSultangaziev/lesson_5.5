@@ -1,3 +1,7 @@
+*{
+  color:white;
+}
+
 .card {
   border-radius: 14px !important;
   overflow: hidden;

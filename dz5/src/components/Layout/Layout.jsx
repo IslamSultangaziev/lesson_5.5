@@ -2,6 +2,7 @@ import { Outlet, useLocation, Link } from 'react-router-dom'
 import { Breadcrumb, Layout } from 'antd'
 import { AppHeader } from '../Header/Header.jsx'
 import { routeConfig } from '../../config/route-config.js'
+import { AppFilters } from '../App-Filters/App-Filters.jsx'
 import styles from './Layout.module.css'
 
 const { Content, Footer } = Layout
@@ -36,10 +37,14 @@ export function AppLayout() {
       <AppHeader />
 
       <Content className={styles.content}>
-        <Breadcrumb
-          className={styles.breadcrumb}
-          items={breadcrumbItems}
-        />
+        <div style={{display: 'flex', justifyContent: 'space-between'}}>
+           <Breadcrumb
+             className={styles.breadcrumb}
+              items={breadcrumbItems}
+           />
+           <AppFilters/>
+        </div>
+        
 
         <div className={styles.page}>
           <Outlet />

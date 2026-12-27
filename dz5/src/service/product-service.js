@@ -1,14 +1,20 @@
-import { $mainApi } from "../api/http";
+import { $mainApi } from '../api/http.js'
 
-export const productService = {
-    baseKey: 'products',
+export const productsService = {
+    baseKey: ['products'],
 
-    async getAll () {
-        const{data} = await $mainApi.get('/products')
-        return data
+    async getAll(filters = {}) {
+        const { search, category, minPrice, maxPrice } = filters
+
+        const params = {}
+        if (search) params.search = search
+        if (category && category !== 'all') params.category = category
+        if (minPrice !== undefined && minPrice !== '')
+            params.minPrice = minPrice
+        if (maxPrice !== undefined && maxPrice !== '')
+            params.maxPrice = maxPrice
+
+        const { data } = await $mainApi.get('/products', { params })
+        return data?.data
     },
-    async getById(id){
-        const {data} = await $mainApi.get('/product/${id}')
-        return data
-    }
 }
