@@ -12,8 +12,15 @@ export function useProductsQuery() {
         maxPrice: maxPrice !== '' ? Number(maxPrice) : undefined,
     }
 
-    return useQuery({
+    const { data, isLoading, isError, error } = useQuery({
         queryKey: ['products', 'list', filters],
         queryFn: () => productsService.getAll(filters),
     })
+
+    return {
+        products: data ?? [],
+        isLoading,
+        isError,
+        error,
+    }
 }

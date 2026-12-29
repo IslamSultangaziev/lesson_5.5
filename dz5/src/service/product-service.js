@@ -15,6 +15,11 @@ export const productsService = {
             params.maxPrice = maxPrice
 
         const { data } = await $mainApi.get('/products', { params })
-        return data?.data
+        return data?.data ?? data
+    },
+
+    async getById(id) {
+        const { data } = await $mainApi.get(`/products/${id}`)
+        return data?.data ?? data
     },
 }
