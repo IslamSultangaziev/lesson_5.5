@@ -1,14 +1,10 @@
 import { Button, Checkbox, Form, Input } from 'antd'
 import { Link } from 'react-router-dom'
+import { useLoginMutation } from '../../model/auth/use-login-mutation'
 
 export function LoginForm() {
-    const onFinish = (values) => {
-        console.log('Success:', values)
-    }
-
-    const onFinishFailed = (errorInfo) => {
-        console.log('Failed:', errorInfo)
-    }
+    
+    const { handleLogin, isPending } = useLoginMutation()
 
     return (
         <Form
@@ -17,8 +13,7 @@ export function LoginForm() {
             wrapperCol={{ span: 16 }}
             style={{ maxWidth: 600 }}
             initialValues={{ remember: true }}
-            onFinish={onFinish}
-            onFinishFailed={onFinishFailed}
+            onFinish={handleLogin}
             autoComplete="off"
         >
             <Form.Item
@@ -46,7 +41,7 @@ export function LoginForm() {
             </Form.Item>
 
             <Form.Item label={null}>
-                <Button type="primary" htmlType="submit">
+                <Button type="primary" htmlType="submit" disabled={isPending}>
                     Login
                 </Button>
             </Form.Item>
