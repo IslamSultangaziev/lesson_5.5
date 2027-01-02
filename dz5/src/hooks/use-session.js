@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { appQueryClient } from './use-app-query-client'
 
 export const useSession = create((set) => ({
     isAuthenticate: Boolean(localStorage.getItem('token')),
@@ -6,5 +7,10 @@ export const useSession = create((set) => ({
 
     setAuthenticate: (bool) => set({ isAuthenticate: bool }),
     setUser: (user) => set({ user }),
-    clear: () => set({ isAuthenticate: false, user: null }),
+
+    clear: () => {
+        appQueryClient.clear()
+        localStorage.removeItem('token')
+        set({ isAuthenticate: false, user: null })
+    },
 }))

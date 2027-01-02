@@ -26,7 +26,10 @@ export function Catalog() {
                         <ProductCard
                             key={item._id || item.id}
                             loading={isLoading}
-                            {...item}
+                            name={item.name}
+                            description={item.description}
+                            image={item.image}
+                            productId={item._id || item.id}
                             isFavorite={item.isFavorite}
                             onToggleFavorite={() =>
                                 toggleFavorite({

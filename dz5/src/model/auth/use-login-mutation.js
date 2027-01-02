@@ -1,33 +1,32 @@
 import { useMutation } from '@tanstack/react-query'
-import { authService } from '../../service/auth-service'
 import { useNavigate } from 'react-router-dom'
+import { authService } from '../../service/auth-service'
 import { useSession } from '../../hooks/use-session'
-import { routeConfig } from '../../config/route-config'
+import { routeConfig } from '../../config/route-config.js'
 
 export function useLoginMutation() {
-    const navigate = useNavigate()
-    const setAuthenticate = useSession((state) => state.setAuthenticate)
+  const navigate = useNavigate()
+  const setAuthenticate = useSession((state) => state.setAuthenticate)
 
-    const loginMutation = useMutation({
-        mutationFn: authService.login,
-        onSuccess(responseData) {
-            if (responseData?.accessToken) {
-                localStorage.setItem('token', responseData.accessToken)
-            }
-            setAuthenticate(true)
-            navigate(routeConfig.catalog)
-        },
-        onError(error) {
-            alert(error?.response?.data?.message || 'Login Failed')
-        },
-    })
+  const loginMutation = useMutation({
+    mutationFn: authService.login,
+    onSuccess(responseData) {
+      const token = responseData?.accessToken ?? responseData?.data?.accessToken
+      const refreshToken = responseData?.refreshToken ?? responseData?.data?.refreshToken
 
-    const handleLogin = (values) => {
-        loginMutation.mutate(values)
-    }
+      if (token) localStorage.setItem('token', token)
+      if (refreshToken) localStorage.setItem('refreshToken', refreshToken)
 
-    return {
-        handleLogin,
-        isPending: loginMutation.isPending,
-    }
+      setAuthenticate(true)
+      navigate(routeConfig.catalog)
+    },
+    onError() {
+      alert('Login Failed')
+    },
+  })
+
+  return {
+    mutate: loginMutation.mutate,
+    isPending: loginMutation.isPending,
+  }
 }

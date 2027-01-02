@@ -1,5 +1,6 @@
 import { Card } from 'antd'
 import { HeartFilled, HeartOutlined } from '@ant-design/icons'
+import { AddToCartButton } from '../AddToCartButton/AddToCartButton'
 import styles from './Product_Card.module.css'
 
 export function ProductCard({
@@ -9,6 +10,7 @@ export function ProductCard({
     loading,
     isFavorite,
     onToggleFavorite,
+    productId,
 }) {
     return (
         <Card
@@ -29,7 +31,6 @@ export function ProductCard({
                                 e.stopPropagation()
                                 onToggleFavorite()
                             }}
-                            aria-label={isFavorite ? 'Убрать из избранного' : 'В избранное'}
                         >
                             {isFavorite ? (
                                 <HeartFilled style={{ color: '#eb2f96' }} />
@@ -42,6 +43,12 @@ export function ProductCard({
             }
         >
             <Card.Meta title={name} description={description} />
+
+            {productId && (
+                <div style={{ marginTop: 12 }}>
+                    <AddToCartButton productId={productId} />
+                </div>
+            )}
         </Card>
     )
 }
